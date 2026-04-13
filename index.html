@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOLONI4D VIP — Official Platinum Optimizer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-gold: #d4af37; 
+            --dark-gold: #996515;
+            --bg-deep: #050505;
+            --glass: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(212, 175, 55, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #e5e5e5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+        /* Background Glow */
+        .bg-glow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% -10%, #1a1500 0%, transparent 60%);
+            z-index: -1;
+        }
+
+        /* Luxury Glass Card */
+        .pro-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Gold Button */
+        .btn-premium {
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            color: #000;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+            filter: brightness(1.1);
+        }
+
+        /* Inputs */
+        .input-premium {
+            background: rgba(0,0,0,0.4) !important;
+            border: 1px solid #222 !important;
+            color: white !important;
+            transition: all 0.3s;
+        }
+
+        .input-premium:focus {
+            border-color: var(--primary-gold) !important;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+            outline: none;
+        }
+
+        /* Provider Cards */
+        .provider-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid #1a1a1a;
+            transition: all 0.4s ease;
+            filter: grayscale(1) opacity(0.6);
+        }
+
+        .provider-item:hover {
+            filter: grayscale(0) opacity(1);
+            border-color: var(--primary-gold);
+            background: rgba(212, 175, 55, 0.05);
+            transform: scale(1.05);
+        }
+
+        /* Success Timer Glow */
+        .timer-glow {
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            color: var(--primary-gold);
+        }
+
+        /* Dropdown Custom */
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--primary-gold); border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <main class="container mx-auto px-6 py-12 lg:py-20">
+        <div class="flex justify-center mb-16">
+            <a href="https://kln4d.com/link-login">
+                <img src="https://sga-cdn-hxg6b2d7ctb2c0eu.z02.azurefd.net/agent-websites/73/medialibrary/images/73_55ce00874d934505b8222d91a177a122.webp" 
+                     alt="KOLONI4D" class="h-20 object-contain drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+            </a>
+        </div>
+
+        <section class="max-w-lg mx-auto mb-24">
+            <div class="pro-card p-10 relative overflow-hidden">
+                
+                <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent"></div>
+
+                <div id="formArea">
+                    <div class="text-center mb-10">
+                        <p class="text-[10px] font-orbitron text-gold-500 tracking-[0.6em] uppercase opacity-50 mb-2">Authenticated System</p>
+                        <h1 class="text-3xl font-orbitron font-bold text-white tracking-tighter">PLATINUM v4.0</h1>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <label class="text-[10px] font-orbitron text-gray-500 mb-2 block uppercase tracking-widest">User Identity</label>
+                            <input type="text" id="userid" placeholder="KOLONI4D USER ID..." 
+                                   class="input-premium w-full rounded-xl py-4 px-5 text-sm">
+                        </div>
+
+                        <div class="relative">
+                            <label class="text-[10px] font-orbitron text-gray-500 mb-2 block uppercase tracking-widest">Regional Server</label>
+                            <input type="text" id="regionSearch" placeholder="Cari Wilayah (Provinsi)..." 
+                                   class="input-premium w-full rounded-xl py-4 px-5 text-sm" autocomplete="off">
+                            <div id="regionList" class="absolute w-full mt-2 bg-[#0a0a0a] border border-[#222] rounded-xl max-h-48 overflow-y-auto hidden z-50 custom-scrollbar"></div>
+                        </div>
+
+                        <button id="btnUpgrade" class="btn-premium w-full py-5 rounded-xl text-sm flex items-center justify-center space-x-3 mt-4">
+                            <i class="fas fa-microchip text-xs"></i>
+                            <span>Activate Platinum Protocol</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="progressArea" class="hidden text-center py-12">
+                    <div class="relative w-28 h-28 mx-auto mb-10">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle cx="56" cy="56" r="50" stroke="currentColor" stroke-width="3" fill="transparent" class="text-white/5" />
+                            <circle id="progressCircle" cx="56" cy="56" r="50" stroke="currentColor" stroke-width="3" fill="transparent" 
+                                    stroke-dasharray="314" stroke-dashoffset="314" class="text-[#d4af37] transition-all duration-300" />
+                        </svg>
+                        <div id="percentText" class="absolute inset-0 flex items-center justify-center font-orbitron text-xl text-white">0%</div>
+                    </div>
+                    <div id="statusLog" class="text-[10px] font-mono text-gray-400 uppercase tracking-[0.3em]">Connecting to Secure Server...</div>
+                </div>
+
+                <div id="successBox" class="hidden animate-pulse-slow">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full border border-[#d4af37] text-[#d4af37] mb-6">
+                            <i class="fas fa-check text-xl"></i>
+                        </div>
+                        <h2 class="text-xl font-orbitron font-bold text-white uppercase">Activation Success</h2>
+                    </div>
+                    
+                    <div class="space-y-4 bg-black/40 p-6 rounded-2xl border border-white/5 mb-8">
+                        <div class="flex justify-between text-[10px]"><span class="text-gray-500 uppercase tracking-widest">ID Profile</span><span class="text-white font-bold" id="finalId"></span></div>
+                        <div class="flex justify-between text-[10px]"><span class="text-gray-500 uppercase tracking-widest">Regional</span><span class="text-white font-bold" id="displayRegion"></span></div>
+                        <div class="flex justify-between text-[10px]"><span class="text-gray-500 uppercase tracking-widest">Priority</span><span class="text-[#d4af37] font-bold">VIP PLATINUM</span></div>
+                    </div>
+
+                    <button id="btnReset" class="w-full py-3 text-[9px] text-gray-600 uppercase tracking-widest hover:text-white transition">Disconnect Protocol</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="all-game-content" class="opacity-0 transition-opacity duration-1000">
+            <div class="flex flex-col items-center mb-12">
+                <h2 class="text-2xl font-orbitron font-bold uppercase tracking-[0.3em] text-white">Authorized Access</h2>
+                <div class="h-[1px] w-24 bg-[#d4af37] mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="provider-item p-6 rounded-2xl cursor-pointer" onclick="window.open('https://kln4d.com/link-login')">
+                    <img src="https://sga-cdn-hxg6b2d7ctb2c0eu.z02.azurefd.net/websites/medialibrary/images/d78f33b058834006acec4aeceb4b4019.webp" class="w-full">
+                </div>
+                <div class="provider-item p-6 rounded-2xl cursor-pointer" onclick="window.open('https://kln4d.com/link-login')">
+                    <img src="https://sga-cdn-hxg6b2d7ctb2c0eu.z02.azurefd.net/websites/medialibrary/images/316b98a1a61c4892b610abd9548c4e2b.webp" class="w-full">
+                </div>
+                <div class="provider-item p-6 rounded-2xl cursor-pointer" onclick="window.open('https://kln4d.com/link-login')">
+                    <img src="https://sga-cdn-hxg6b2d7ctb2c0eu.z02.azurefd.net/websites/medialibrary/images/eba0b72adbeb42b198e5719502ad4bea.webp" class="w-full">
+                </div>
+                <div class="provider-item p-6 rounded-2xl cursor-pointer" onclick="window.open('https://kln4d.com/link-login')">
+                    <img src="https://sga-cdn-hxg6b2d7ctb2c0eu.z02.azurefd.net/websites/medialibrary/images/0fe79577801f4c5b87f0201263fc1c73.webp" class="w-full">
+                </div>
+                <div class="provider-item p-6 rounded-2xl cursor-pointer" onclick="window.open('https://kln4d.com/link-login')">
+                    <img src="https://sga-cdn-hxg6b2d7ctb2c0eu.z02.azurefd.net/websites/medialibrary/images/248bc97bd0d6492895fd406607dafa32.webp" class="w-full">
+                </div>
+                <div class="provider-item p-6 rounded-2xl cursor-pointer" onclick="window.open('https://kln4d.com/link-login')">
+                    <img src="https://sga-cdn-hxg6b2d
